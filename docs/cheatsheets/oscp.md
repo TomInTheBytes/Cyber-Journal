@@ -2,8 +2,6 @@
 
 #### VPN
 
-https://10.70.70.70/cpanel/exam.php?md=722671a859a60b8b90a19c04093cc2cb&pid=1166907
-
 Connect to OffSec labs
 
 ```sh
@@ -2400,42 +2398,62 @@ Required per target machine — missing any of these items risks point deduction
 
 ### Kali Setup
 
-Python2 virtual environment
+Use the script in [this](https://github.com/TomInTheBytes/Cyber-Journal/tree/main/projects) repository to prepare a new Kali install with some useful tools and battle-ready organization. It does the following:
 
-.txt file to copy often needed commands from
+#### Cross-compiling Windows exploits
 
-Cross compilation mingw-w64 wine 
+- **Provides:** `mingw-w64`, `wine`, `wine32:i386`
+- Build `.exe` and `.dll` payloads from C (`x86_64-w64-mingw32-gcc`, `i686-w64-mingw32-gcc`).
+- Run and test the binaries locally with `wine` before delivering them to a target.
 
-\+ sudo dpkg --add-architecture i386 && apt-get update &&  
-apt-get install wine32
+#### Running legacy Python 2 exploits
 
-Default CTF folder structure
+- **Provides:** `~/venvs/py2` virtualenv
+- Run old public exploit scripts written for Python 2 without touching system Python 3.
+- Activate with `source ~/venvs/py2/bin/activate`.
 
-Bookmarks
+#### Wordlist attacks
 
-[https://explainshell.com/](https://explainshell.com/)
+- **Provides:** `seclists`, decompressed `rockyou.txt`
+- Password cracking (`hashcat`, `john`), brute forcing, directory and subdomain fuzzing (`ffuf`, `gobuster`).
+- Paths: `/usr/share/seclists`, `/usr/share/wordlists/rockyou.txt`.
 
-Trilium
+#### Catching and stabilizing reverse shells
 
-VScode
+- **Provides:** `penelope` (in `PATH`)
+- Listener with automatic shell upgrade, multi-session handling, and file transfer.
 
-Other resources
+#### Post-exploitation and privilege escalation
 
-Macro/alias for 192.168.
+- **Provides:** `~/toolies/{linux,windows}`
+- **Linux:** `linpeas.sh` (enumeration), `pspy32`/`pspy64` (process monitoring without root).
+- **Windows:** `winPEASx64.exe`, `winPEASx86.exe`, Kali's bundled binaries (`nc.exe`, etc.), `mimikatz`.
+- Serve from the folder with `python3 -m http.server`, then pull to the target.
 
-Flameshot
+#### Web shell deployment
 
-Download seclists
+- **Provides:** `~/toolies/webshells`
+- Local copy of Kali's webshell collection (PHP, ASP, JSP, etc.) for file-upload and RCE exploitation.
+- Editing the copy leaves the originals in `/usr/share` intact.
 
-Burp plugin and cert
+#### Web application testing with Burp
 
-Copy /usr/share/shells to Downloads for easy access and backup
+- **Provides:** Burp CA cert in the system store and Firefox
+- Intercept HTTPS traffic with no browser certificate warnings.
+- Run `./kali-setup.sh burp-cert` with Burp running if the cert wasn't imported during setup.
 
-Install Penelope
+#### Quick reference lookups
 
-Build toolies folder
+- **Provides:** Firefox toolbar folder "CTF"
+- Bookmarks to useful pages, including explainshell, RevShells, GTFOBins, LOLBAS, HackTricks, CyberChef, CrackStation, Exploit-DB, PayloadsAllTheThings, WADComs.
 
-```sh
-cd /usr/share/wordlists/
-sudo gzip -d rockyou.txt.gz
-```
+#### Evidence and reporting
+
+- **Provides:** `flameshot`
+- Annotated screenshots for write-ups and proof of compromise.
+
+#### Organized engagement workspace
+
+- **Provides:** `~/CTF/{HTB,THM,PG,Other}`
+- Per-platform parent folders, one subfolder per box.
+- `~/toolies/kali-setup.sh` is a saved copy of the setup script, so rebuilding a VM takes one command.
